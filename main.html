@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>SwiftCart</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body class="main-page">
+
+<div class="navbar">
+    <div class="logo">SwiftCart</div>
+
+    <div class="nav-buttons">
+        <button onclick="showSection('catalog')">Catalog</button>
+        <button onclick="showSection('cartSection')">Cart</button>
+        <button onclick="showSection('checkout')">Checkout</button>
+        <button onclick="showSection('statusSection')">Status</button>
+    </div>
+</div>
+
+<div class="store-layout">
+
+    <div class="sidebar">
+        <h3>Category</h3>
+        <ul>
+            <li>All Products</li>
+            <li>Electronics</li>
+            <li>Accessories</li>
+            <li>Smart Devices</li>
+            <li>Security</li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+
+        <div class="hero-banner">
+            <img src="images/hero-store.jpg" alt="Store Banner">
+            <div class="hero-overlay">
+                <h1>Give All You Need</h1>
+                <div class="search-bar">
+                    <input type="text" placeholder="Search products" onkeyup="searchProducts(this.value)">
+                    <button>Search</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="catalog" class="section active-section">
+            <h2 class="section-title">Browse Store</h2>
+
+            <div class="product-grid">
+
+                <div class="product-card" data-name="wireless headphones">
+                    <img src="images/product1.png" alt="Wireless Headphones">
+                    <h3>Wireless Headphones</h3>
+                    <p>$49.90</p>
+                    <div class="product-buttons">
+                        <button onclick="addToCart('Wireless Headphones', 49.90, 'images/product1.png')">Add to Cart</button>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="phone case">
+                    <img src="images/product2.png" alt="Phone Case">
+                    <h3>Phone Case</h3>
+                    <p>$15.00</p>
+                    <div class="product-buttons">
+                        <button onclick="addToCart('Phone Case', 15.00, 'images/product2.png')">Add to Cart</button>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="smartwatch">
+                    <img src="images/product3.png" alt="Smartwatch">
+                    <h3>Smartwatch</h3>
+                    <p>$89.90</p>
+                    <div class="product-buttons">
+                        <button onclick="addToCart('Smartwatch', 89.90, 'images/product3.png')">Add to Cart</button>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="bluetooth speaker">
+                    <img src="images/product4.png" alt="Bluetooth Speaker">
+                    <h3>Bluetooth Speaker</h3>
+                    <p>$39.90</p>
+                    <div class="product-buttons">
+                        <button onclick="addToCart('Bluetooth Speaker', 39.90, 'images/product4.png')">Add to Cart</button>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="phone tripod">
+                    <img src="images/product5.png" alt="Phone Tripod">
+                    <h3>Phone Tripod</h3>
+                    <p>$25.00</p>
+                    <div class="product-buttons">
+                        <button onclick="addToCart('Phone Tripod', 25.00, 'images/product5.png')">Add to Cart</button>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card" data-name="cctv camera">
+                    <img src="images/product6.png" alt="CCTV Camera">
+                    <h3>CCTV Camera</h3>
+                    <p>$79.90</p>
+                    <div class="product-buttons">
+                        <button onclick="addToCart('CCTV Camera', 79.90, 'images/product6.png')">Add to Cart</button>
+                        <button class="buy-btn">Buy Now</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+		
+			<div id="statusSection" class="section">
+				<h2 class="section-title">Live Package Status</h2>
+
+				<div class="status-main-card">
+					<div class="status-card">
+						<h3>Order #SC-2048</h3>
+						<p><strong>Status:</strong> Out for delivery</p>
+						<p><strong>Location:</strong> Delivery Hub</p>
+						<p><strong>ETA:</strong> Today 4:30 PM</p>
+					</div>
+				</div>
+			</div>
+			
+        <div id="cartSection" class="section">
+            <h2 class="section-title">Your Cart</h2>
+
+            <div class="cart-main-card">
+                <div id="cartItems" class="cart-items-list">
+                    <p class="empty-cart">No items yet.</p>
+                </div>
+
+                <div class="cart-total-box">
+                    <strong>Total: $<span id="cartTotal">0.00</span></strong>
+                </div>
+            </div>
+        </div>
+
+        <div id="checkout" class="section">
+            <h2 class="section-title">Checkout</h2>
+
+            <div class="checkout-card">
+                <label>Name</label>
+                <input type="text" placeholder="Enter your name">
+
+                <label>Address</label>
+                <input type="text" placeholder="Enter shipping address">
+
+                <label>Contact Number</label>
+                <input type="text" placeholder="Enter phone number">
+
+                <button class="checkout-btn" onclick="placeOrder()">Place Order</button>
+
+                <div id="orderMessage" class="order-message"></div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
